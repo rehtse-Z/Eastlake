@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Chapter-specific pieces. All sizes in Figma units via var(--u).
+   ========================================================================== */
+
+/* Text over photography (full-bleed mockups) */
+.on-image {
+  color: var(--cream);
+  z-index: 2;
+}
+
+/* Team drafts still to confirm (appendix) */
+.todo {
+  color: var(--orange);
+}
+
+/* Placeholder: dashed, labelled, unmistakably not final work */
+.placeholder {
+  display: grid;
+  place-items: center;
+  border: calc(3 * var(--u)) dashed var(--blue);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 calc(28 * var(--u)), rgba(16, 58, 147, 0.06) calc(28 * var(--u)) calc(30 * var(--u))),
+    var(--cream);
+}
+
+.placeholder-tag {
+  display: grid;
+  gap: calc(14 * var(--u));
+  justify-items: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: max(calc(22 * var(--u)), 11px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.placeholder-tag span:first-child {
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  background: var(--orange);
+  color: var(--white);
+}
+
+.placeholder-tag span:nth-child(2) {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: max(calc(44 * var(--u)), 18px);
+  letter-spacing: 0;
+  max-width: 80%;
+  line-height: 1.1;
+}
+
+.placeholder-file {
+  text-transform: none;
+  opacity: 0.75;
+}
+
+/* 02 */
+.accent-q {
+  color: var(--blue);
+}
+
+/* 06 / 07 — modular symbol, rebuilt from Figma geometry */
+.modular {
+  overflow: hidden;
+}
+
+.modular-bar {
+  position: absolute;
+}
+
+.modular-play .modular-bar {
+  animation: bar-in var(--t-slow) var(--ease-out) both;
+  animation-delay: calc(400ms + var(--i) * 45ms);
+}
+
+@keyframes bar-in {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+.swatch {
+  border: 2px solid var(--blue);
+}
+
+.water-wave img {
+  animation: wave-drift 2400ms ease-in-out 600ms 2 alternate both;
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(calc(14 * var(--u)));
+  }
+}
+
+/* 05 — route draws on */
+.route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1600ms cubic-bezier(0.45, 0.1, 0.25, 1) 350ms forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mascot entrances: a short walk in from the right */
+.fish-walk-in {
+  animation: fish-in var(--t-slow) var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms + 150ms);
+}
+
+@keyframes fish-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(60 * var(--u)));
+  }
+}
+
+/* 09 — banners hang in, then settle */
+.banner-sway {
+  transform-origin: 50% 0;
+  animation: hang var(--t-slow) var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-30 * var(--u))) rotate(-1.2deg);
+  }
+}
+
+/* 11 — the mural unrolls along the ground */
+.mural-reveal {
+  animation: unroll 900ms cubic-bezier(0.5, 0.1, 0.2, 1) 200ms both;
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* 08 — mini map of the mobile route */
+.mini-map {
+  border: 1px solid var(--blue);
+  background: var(--water);
+}
+
+/* 16–19 — live phone, journey rail, presenter controls */
+.demo-phone {
+  z-index: 3;
+}
+
+.demo-phone .device {
+  width: 100%;
+  height: 100%;
+}
+
+.journey {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: max(calc(19 * var(--u)), 10px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.journey li {
+  display: flex;
+  gap: calc(12 * var(--u));
+  padding: calc(14 * var(--u)) 0;
+  border-top: 1px solid var(--blue);
+  opacity: 0.45;
+  transition:
+    opacity var(--t-med),
+    color var(--t-med);
+}
+
+.journey li span {
+  min-width: calc(30 * var(--u));
+}
+
+.journey li.journey-head {
+  border-top: 0;
+  padding-top: 0;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.journey li.is-past {
+  opacity: 0.8;
+}
+
+.journey li.is-on {
+  opacity: 1;
+  font-weight: 400;
+  color: var(--orange);
+  border-top-color: var(--orange);
+  border-top-width: 3px;
+}
+
+.demo-rail-label {
+  margin: 0 0 calc(10 * var(--u));
+  font-family: var(--font-mono);
+  font-size: max(calc(14 * var(--u)), 9px);
+  letter-spacing: 0.04em;
+  opacity: 0.5;
+}
+
+.demo-rail .demo-controls button {
+  font-size: max(calc(13 * var(--u)), 10px);
+  padding: calc(6 * var(--u)) calc(8 * var(--u));
+}
+
+.rationale {
+  opacity: 0.85;
+}
+
+/* Narrow Explore Mode */
+@container (max-width: 760px) {
+  .explore .ch .demo-phone {
+    width: min(320px, 86%) !important;
+    margin: 8px auto;
+  }
+
+  .explore .ch .demo-phone .device {
+    height: auto;
+  }
+
+  .explore .ch .journey {
+    display: none;
+  }
+
+  .explore .ch .placeholder {
+    min-height: 260px;
+    padding: 24px;
+  }
+
+  .explore .ch .modular {
+    position: relative !important;
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  .explore .ch .on-image {
+    color: var(--blue);
+  }
+}
+
+/* ==========================================================================
+   12/15 deck (Figma 524:3) — shared pieces
+   ========================================================================== */
+
+/* Deep-blue section covers (Yaya / Cat / Esther covers, Thank you) */
+.ch.is-cover,
+.dx-cover {
+  background: var(--blue);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  color: var(--white);
+}
+
+.cover-meta {
+  color: var(--cream);
+}
+
+.cover-label {
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.cover-title {
+  color: var(--white);
+}
+
+/* Brand swatches: flat squares, no border on dark colours */
+.swatch-fill.swatch-light {
+  outline: var(--rule) solid var(--blue);
+  outline-offset: calc(-1 * var(--rule));
+}
+
+/* Route: the map plus the drawn route layer, same scale */
+.route-layer > div,
+.route-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Map insets on environmental mockups */
+.inset img {
+  box-shadow: none;
+}
+
+.inset-label {
+  color: var(--blue);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* Full-bleed photography sits under the insets */
+.full-bleed {
+  z-index: 0;
+}
+
+/* Draft chapters (not in the live run) */
+.ch.is-draft .placeholder-tag span:first-child {
+  color: var(--orange);
+}
+
+@container (max-width: 760px) {
+  .explore .ch.is-cover {
+    color: var(--white);
+  }
+
+  .explore .ch .cover {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .explore .ch .inset-label,
+  .explore .ch .inset + .inset-label {
+    color: var(--blue);
+  }
+
+  .explore .ch .route-layer {
+    display: none;
+  }
+}
+
+@container (max-width: 760px) {
+  .explore .ch .cover .fish-walk-in {
+    width: 120px !important;
+  }
+}

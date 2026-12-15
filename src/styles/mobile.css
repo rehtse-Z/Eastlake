@@ -1,0 +1,569 @@
+/* ==========================================================================
+   Mobile website (rebuilt from Figma 576:226) — authored at 402 × 874 px.
+   ========================================================================== */
+
+.m-scaler {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.m-app {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--blue);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m-app p,
+.m-app h1,
+.m-app h2,
+.m-app h3 {
+  margin: 0;
+}
+
+.m-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.m-canvas {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  /* Prototype: screens dissolve in 0.25s, ease in-out. */
+  animation: m-fade 250ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.m-screen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  cursor: default;
+}
+
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Type ----------------------------------------------------------------- */
+.m-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.m-display {
+  font-family: var(--font-ui);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.m-copy {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.m-medium {
+  font-weight: 500;
+}
+
+/* Controls ------------------------------------------------------------- */
+.m-nav {
+  height: 30px;
+  min-width: 70px;
+  padding: 0 10px;
+  background: var(--cream);
+  border: 1px solid var(--blue);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.m-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 18px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.m-cta-primary {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.m-cta-primary:hover {
+  background: #0c2e78;
+}
+
+.m-cta-secondary {
+  background: var(--white);
+  border: 1.5px solid var(--blue);
+}
+
+.m-cta-secondary:hover {
+  background: var(--cream);
+}
+
+/* Intro ---------------------------------------------------------------- */
+.m-intro {
+  background: var(--white);
+  cursor: pointer;
+}
+
+/* Motion track — Figma A: x 52 w 350 → B: x −2 w 420 (smart animate, 0.9s ease in-out). */
+.m-intro-track {
+  position: absolute;
+  left: -2px;
+  top: 447px;
+  width: 420px;
+  height: 2px;
+  background: var(--cyan);
+  transform-origin: left center;
+  animation: m-track 900ms cubic-bezier(0.42, 0, 0.58, 1) 100ms both;
+}
+
+/* Fish — Figma A: x 270 (right edge) → B: x 135, no bob (the prototype has none). */
+.m-intro-fish {
+  position: absolute;
+  left: 135px;
+  top: 372px;
+  animation: m-walk 900ms cubic-bezier(0.42, 0, 0.58, 1) 100ms both;
+}
+
+/* Held on frame A until the phone has finished zooming in (presentation sequence). */
+.m-intro.is-held .m-intro-fish,
+.m-intro.is-held .m-intro-track {
+  animation-play-state: paused;
+}
+
+@keyframes m-track {
+  from {
+    transform: translateX(54px) scaleX(0.8333);
+  }
+}
+
+@keyframes m-walk {
+  from {
+    transform: translateX(135px);
+  }
+}
+
+/* Menu ----------------------------------------------------------------- */
+.m-menu-item {
+  display: grid;
+  grid-template-columns: 40px 1fr 24px;
+  align-items: center;
+  width: 100%;
+  height: 76px;
+  border-bottom: 1px solid var(--blue);
+  text-align: left;
+}
+
+.m-menu-item:first-child {
+  border-top: 1px solid var(--blue);
+}
+
+.m-menu-label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.m-menu-arrow {
+  font-size: 20px;
+  text-align: right;
+  transition: transform var(--t-fast);
+}
+
+.m-menu-item:hover .m-menu-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* The walk ------------------------------------------------------------- */
+.m-step {
+  border-top: 1px solid var(--blue);
+}
+
+.m-step-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.m-step-copy {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+/* Discover ------------------------------------------------------------- */
+.m-place {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--blue);
+  background: var(--white);
+  text-align: left;
+  transition: background var(--t-fast);
+}
+
+.m-place:hover {
+  background: var(--cream);
+}
+
+.m-place-name {
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 27px;
+  text-transform: uppercase;
+}
+
+.m-place-teaser {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.m-place-link {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Map ------------------------------------------------------------------ */
+.m-map-screen {
+  background: var(--water);
+}
+
+.m-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.m-map img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.m-map-lynn-marker {
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--blue);
+  transition: transform var(--t-fast), background var(--t-fast);
+}
+
+.m-map-fram-marker {
+  border-radius: 50%;
+  transition: transform var(--t-fast);
+}
+
+.m-map-lynn-marker:hover,
+.m-map-fram-marker:hover,
+.m-map-lynn-marker.is-active,
+.m-map-fram-marker.is-active {
+  transform: scale(1.18);
+}
+
+.m-map-lynn-marker.is-active {
+  background: var(--orange);
+}
+
+.m-map-label {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--blue);
+  text-align: left;
+  transition: background var(--t-fast);
+}
+
+.m-map-label:hover {
+  background: var(--cream);
+}
+
+.m-map-label-name {
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.m-map-label-arrow {
+  position: absolute;
+  top: 4px;
+  font-size: 13px;
+}
+
+.m-map-label-intro {
+  position: absolute;
+  left: 8px;
+  top: 25px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.m-map-menu {
+  background: var(--white);
+  border: 1px solid var(--blue);
+}
+
+/* Place sheet: fixed two-thirds height, internal scroll, tap outside to close. */
+.m-sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.m-sheet-layer.is-open {
+  pointer-events: auto;
+}
+
+.m-sheet-dim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: rgba(16, 58, 147, 0.45);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--t-med) var(--ease-out);
+}
+
+.m-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 66.67%;
+  background: var(--white);
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform var(--t-med) var(--ease-out);
+}
+
+.m-sheet-layer.is-open .m-sheet-dim {
+  opacity: 1;
+}
+
+.m-sheet-layer.is-open .m-sheet {
+  transform: none;
+}
+
+.m-sheet-scroll {
+  position: absolute;
+  inset: 0;
+  padding: 32px 22px 36px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.m-sheet-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.m-sheet-scroll::before {
+  /* fixed visual handle; the sheet is not draggable */
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  margin-left: -20px;
+  background: rgba(16, 58, 147, 0.25);
+  border-radius: 2px;
+}
+
+.m-sheet .m-eyebrow:first-child {
+  margin-top: 4px;
+}
+
+.m-sheet-name {
+  margin-top: 10px !important;
+  line-height: 1;
+}
+
+.m-sheet-subtitle {
+  margin-top: 8px !important;
+  font-weight: 500;
+}
+
+.m-sheet-photo {
+  width: 358px;
+  height: 178px;
+  margin-top: 18px;
+  object-fit: cover;
+}
+
+.m-sheet-h {
+  margin-top: 22px !important;
+  font-size: 25px;
+}
+
+.m-sheet-copy {
+  margin-top: 10px !important;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.m-sheet-lookup {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.m-sheet-lookup > div {
+  flex: 1;
+}
+
+.m-sheet-prompt {
+  margin-top: 10px !important;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.m-sheet-end {
+  display: grid;
+  gap: 14px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--blue);
+}
+
+/* ==========================================================================
+   Device frame (iPhone 16 Pro proportions: 402 × 874 screen)
+   ========================================================================== */
+.device {
+  --bezel: 3.4%;
+  position: relative;
+  aspect-ratio: 430 / 902;
+  padding: calc(var(--bezel) * 0.95);
+  background: #16171a;
+  border-radius: 13.5% / 6.4%;
+  box-shadow: inset 0 0 0 1.5px #3b3d42;
+}
+
+.device-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11% / 5.1%;
+  background: var(--white);
+  isolation: isolate;
+}
+
+.device-island {
+  position: absolute;
+  top: 1.25%;
+  left: 50%;
+  width: 31%;
+  height: 4%;
+  transform: translateX(-50%);
+  background: #000;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Presenter-only jumps, outside the phone. */
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  opacity: 0.5;
+  transition: opacity var(--t-fast);
+}
+
+.demo-controls:hover,
+.demo-controls:focus-within {
+  opacity: 1;
+}
+
+.demo-controls button {
+  padding: 5px 8px;
+  border: 1px solid var(--blue);
+  background: var(--white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.demo-controls button:hover {
+  background: var(--cream);
+}
+
+.demo-controls button.is-current {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* Standalone (#/demo) on a real phone or a desktop browser. */
+.standalone {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+}
+
+.standalone-screen {
+  position: relative;
+  width: min(100vw, calc(100dvh * 402 / 874));
+  aspect-ratio: 402 / 874;
+  background: var(--white);
+}
+
+.standalone-back {
+  position: fixed;
+  left: 16px;
+  top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blue);
+}
+
+@media (max-width: 500px) {
+  .standalone-back {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-intro-fish,
+  .m-intro-track,
+  .m-canvas {
+    animation: none;
+  }
+}

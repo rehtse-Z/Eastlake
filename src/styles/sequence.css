@@ -1,0 +1,357 @@
+/* ==========================================================================
+   16 — Touchpoint 03 / Digital experience: physical-to-digital sequence.
+   Everything is laid out in slide units (1920 × 1080, --u). Phases: see
+   src/sequence/DigitalExperience.tsx. Brand colours only; no shadows/gradients.
+   ========================================================================== */
+
+.dx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+/* Environment ------------------------------------------------------------ */
+.dx-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dx-photo {
+  position: absolute;
+  left: 0;
+  top: calc(-137.4 * var(--u));
+  width: calc(1920 * var(--u));
+  height: calc(1354.8 * var(--u));
+  max-width: none;
+  object-fit: cover;
+  transform-origin: 66% 55%;
+  transform: scale(1.03);
+  transition: transform 1200ms var(--ease-out);
+}
+
+.dx:not([data-phase='COVER']) .dx-photo {
+  transform: scale(1);
+}
+
+/* Camera push: the place recedes as we move into the phone. */
+.dx[data-phase='PHONE_ZOOM'] .dx-photo,
+.dx[data-phase='FISH_ANIMATION'] .dx-photo,
+.dx[data-phase='LIVE_DEMO'] .dx-photo {
+  transform: scale(1.08);
+  transition: transform var(--dx-zoom, 950ms) cubic-bezier(0.65, 0, 0.3, 1);
+}
+
+.dx-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* State 04: deep blue over the photograph; the sign stays readable behind it. */
+.dx[data-phase='LOADING_REVEAL'] .dx-overlay {
+  opacity: 0.72;
+}
+
+/* State 05: the background resolves to solid #103A93 during the zoom. */
+.dx[data-phase='PHONE_ZOOM'] .dx-overlay,
+.dx[data-phase='FISH_ANIMATION'] .dx-overlay,
+.dx[data-phase='LIVE_DEMO'] .dx-overlay {
+  opacity: 1;
+  transition-duration: var(--dx-zoom, 950ms);
+}
+
+/* NFC pulse --------------------------------------------------------------- */
+.dx-pulse {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.dx-pulse i {
+  position: absolute;
+  left: calc(-95 * var(--u));
+  top: calc(-95 * var(--u));
+  width: calc(190 * var(--u));
+  height: calc(190 * var(--u));
+  border: calc(3 * var(--u)) solid var(--cyan);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* Starts as the phone makes contact (after its 320 ms move), lasts 480 ms. */
+.dx-pulse.is-on i {
+  animation: dx-pulse 480ms cubic-bezier(0.2, 0.7, 0.2, 1) 280ms both;
+}
+.dx-pulse.is-on i + i {
+  animation-delay: 400ms;
+}
+
+@keyframes dx-pulse {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* Persistent phone -------------------------------------------------------- */
+.dx-phone {
+  position: absolute;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.dx-phone.is-live {
+  pointer-events: auto;
+}
+
+.dx-phone .device {
+  width: 100%;
+  height: 100%;
+}
+
+/* Phone screen before the tap: off. Lights up in 250 ms on detection. */
+.dx-screen-off {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #050608;
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+  pointer-events: none;
+}
+.dx-screen-off.is-lit {
+  opacity: 0;
+}
+.dx-screen-off.is-instant {
+  transition: none;
+}
+
+/* Cover (state 01) ---------------------------------------------------------- */
+.dx-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  color: var(--cream);
+  opacity: 1;
+  transition: opacity 450ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.dx:not([data-phase='COVER']) .dx-cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 450ms cubic-bezier(0.45, 0, 0.25, 1),
+    visibility 0s 450ms;
+}
+
+.dx-cover > * {
+  position: absolute;
+  margin: 0;
+}
+
+.dx-head,
+.dx-num,
+.dx-label,
+.dx-live-label,
+.dx-live-note {
+  font-size: max(calc(20 * var(--u)), 10px);
+}
+
+.dx-head {
+  left: calc(80 * var(--u));
+  top: calc(54 * var(--u));
+}
+
+.dx-num {
+  right: calc(80 * var(--u));
+  top: calc(54 * var(--u));
+}
+
+.dx-rule {
+  left: calc(80 * var(--u));
+  top: calc(98 * var(--u));
+  width: calc(1760 * var(--u));
+  height: var(--rule);
+  background: var(--cream);
+  opacity: 0.6;
+}
+
+.dx-label {
+  left: calc(80 * var(--u));
+  top: calc(392 * var(--u));
+  font-size: calc(24 * var(--u));
+  color: var(--cyan);
+}
+
+.dx-title {
+  left: calc(80 * var(--u));
+  top: calc(436 * var(--u));
+  font-size: calc(170 * var(--u));
+  color: var(--white);
+}
+
+.dx-fish {
+  left: calc(1290 * var(--u));
+  top: calc(640 * var(--u));
+  width: calc(500 * var(--u));
+  height: auto;
+}
+
+.dx[data-phase='COVER'] .dx-fish {
+  animation: fish-in 600ms var(--ease-out) 200ms both;
+}
+
+/* Live (state 07) ------------------------------------------------------------ */
+.dx-live-label,
+.dx-live-line,
+.dx-live-note,
+.dx-demo-controls {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease-out),
+    visibility 0s 400ms;
+}
+
+.dx-live-label {
+  left: calc(80 * var(--u));
+  top: calc(160 * var(--u));
+  color: var(--cyan);
+}
+
+.dx-live-line {
+  left: calc(80 * var(--u));
+  top: calc(205 * var(--u));
+  width: calc(560 * var(--u));
+  font-size: calc(46 * var(--u));
+  color: var(--white);
+}
+
+.dx-live-note {
+  left: calc(80 * var(--u));
+  bottom: calc(80 * var(--u));
+  width: calc(560 * var(--u));
+  font-size: max(calc(16 * var(--u)), 9px);
+  color: var(--cream);
+}
+
+.dx-demo-controls {
+  right: calc(80 * var(--u));
+  top: calc(160 * var(--u));
+  width: calc(300 * var(--u));
+}
+
+.dx-demo-controls .demo-controls {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.dx-demo-controls .demo-controls button {
+  font-size: max(calc(13 * var(--u)), 10px);
+  padding: calc(6 * var(--u)) calc(9 * var(--u));
+}
+
+.dx[data-phase='LIVE_DEMO'] .dx-live-label,
+.dx[data-phase='LIVE_DEMO'] .dx-live-line,
+.dx[data-phase='LIVE_DEMO'] .dx-live-note,
+.dx[data-phase='LIVE_DEMO'] .dx-demo-controls,
+.dx[data-phase='FISH_ANIMATION'] .dx-live-label,
+.dx[data-phase='FISH_ANIMATION'] .dx-live-line {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 400ms var(--ease-out);
+}
+
+/* Presenter controls (discreet) --------------------------------------------- */
+.dx-controls {
+  position: absolute;
+  right: calc(80 * var(--u));
+  bottom: calc(80 * var(--u));
+  display: flex;
+  gap: calc(8 * var(--u));
+  opacity: 0.35;
+  transition: opacity var(--t-fast);
+}
+
+.dx-controls:hover,
+.dx-controls:focus-within {
+  opacity: 1;
+}
+
+.dx-controls button {
+  padding: calc(7 * var(--u)) calc(11 * var(--u));
+  border: 1px solid var(--cream);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: max(calc(14 * var(--u)), 10px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dx-controls button:hover {
+  background: var(--cream);
+  color: var(--blue);
+}
+
+/* Thumbnails show only the cover, at true scale (no font minimums). */
+.overview-thumb .dx-controls {
+  display: none;
+}
+.overview-thumb .dx-head,
+.overview-thumb .dx-num {
+  font-size: calc(20 * var(--u));
+}
+
+/* Narrow Explore: keep the sequence as a 16:9 picture inside the column. */
+@container (max-width: 760px) {
+  .explore .ch .dx {
+    --u: calc((100cqw - 40px) / 1920);
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex: none;
+  }
+  .explore .ch .dx-controls {
+    opacity: 1;
+    bottom: calc(40 * var(--u));
+  }
+  .explore .ch .dx-live-label,
+  .explore .ch .dx-live-line,
+  .explore .ch .dx-live-note,
+  .explore .ch .dx-demo-controls {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-photo,
+  .dx-overlay,
+  .dx-cover,
+  .dx-screen-off,
+  .dx-phone {
+    transition: none !important;
+  }
+  .dx-pulse i,
+  .dx-fish {
+    animation: none !important;
+  }
+}

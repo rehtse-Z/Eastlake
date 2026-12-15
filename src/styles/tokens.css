@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Eastlake Shorewalk — design tokens
+   Source of truth: Figma "Final Visual System" (node 195:273) + deck 761:5
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fonts
+   The team's display/body faces (PP Monument Wide, Field Gothic TEST) are
+   desktop/trial licenses and are NOT bundled. They are referenced with
+   local(), so they render on any machine where they are installed (the
+   presentation laptop) and fall back to Geist (OFL, bundled) elsewhere.
+   To ship licensed webfonts, drop .woff2 files in /public/assets/fonts and
+   add a url() source to the matching @font-face below. See README.
+   -------------------------------------------------------------------------- */
+
+/* PP Monument Wide is ~40% wider than Geist Black. size-adjust keeps the
+   Figma headline sizes (set in Geist) fitting the same measure. */
+@font-face {
+  font-family: 'Shorewalk Display';
+  src: local('PP Monument Wide Black'), local('PPMonumentWide-Black');
+  font-weight: 900;
+  size-adjust: 74%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shorewalk Sub';
+  src: local('Field Gothic TEST No. 53 Compact Med'), local('FieldGothic-No53');
+  font-weight: 500;
+  size-adjust: 112%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shorewalk Body';
+  src: local('Field Gothic TEST No. 52 Compact'), local('FieldGothic-No52');
+  font-weight: 400;
+  size-adjust: 112%;
+  font-display: swap;
+}
+
+:root {
+  /* Color system */
+  --white: #ffffff;
+  --blue: #103a93;
+  --cyan: #4bd3e6;
+  --orange: #f05439;
+  --cream: #fffaed;
+  --water: #d4f4f9; /* mobile map water, from Figma 693:256 */
+
+  /* Type families */
+  --font-display: 'Shorewalk Display', 'Geist', system-ui, sans-serif;
+  --font-sub: 'Shorewalk Sub', 'Geist', system-ui, sans-serif;
+  --font-body: 'Shorewalk Body', 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  /* The mobile website itself was designed in Geist; keep it there. */
+  --font-ui: 'Geist', system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 200ms;
+  --t-med: 320ms;
+  --t-slow: 500ms;
+
+  --rule: 1px; /* hairline: every divider stays thin at any scale */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+    --t-slow: 0ms;
+  }
+}

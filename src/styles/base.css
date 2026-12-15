@@ -1,0 +1,231 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  color: var(--blue);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Chapter coordinate system
+   Every chapter is authored in the Figma 1920 × 1080 frame. 1u = 1 Figma px,
+   scaled to the chapter's own width with container query units, so a chapter
+   renders identically in the presentation stage, in Explore Mode and in the
+   overview — and never clips at 1440 × 900 or 1920 × 1080.
+   -------------------------------------------------------------------------- */
+.shell {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.ch {
+  --u: calc(100cqw / 1920);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--blue);
+}
+
+.abs {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+
+.abs[style*='--h'] {
+  height: calc(var(--h) * var(--u));
+}
+
+.abs.right {
+  left: auto;
+  right: calc((1920 - var(--x)) * var(--u));
+  text-align: right;
+}
+
+/* Text roles ------------------------------------------------------------- */
+.t {
+  margin: 0;
+  font-size: max(calc(var(--fs) * var(--u)), var(--fs-min, 0px));
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: var(--lh-display, 1.1);
+  letter-spacing: -0.005em;
+}
+
+.sub {
+  font-family: var(--font-sub);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  --fs-min: 10px;
+}
+
+.rule {
+  position: absolute;
+  height: var(--rule);
+  background: var(--blue);
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  transform-origin: left center;
+}
+
+.media {
+  overflow: hidden;
+}
+
+.media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media.contain > img {
+  object-fit: contain;
+}
+
+.fit > img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Entrance motion: re-runs whenever a chapter mounts; never blocks input. */
+.reveal {
+  animation: reveal var(--t-slow) var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.reveal-fade {
+  animation: fade var(--t-slow) var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.rule.reveal {
+  animation-name: rule-in;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(18 * var(--u, 1px)));
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Narrow Explore Mode: the authored frame becomes a single readable column. */
+@container (max-width: 760px) {
+  .explore .ch {
+    --u: calc(100cqw / 1000);
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 20px 40px;
+  }
+
+  .explore .ch .abs,
+  .explore .ch .abs.right {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    text-align: left;
+  }
+
+  .explore .ch .rule {
+    position: static;
+    width: 100% !important;
+  }
+
+  .explore .ch .media {
+    width: 100% !important;
+    aspect-ratio: var(--ar, 4 / 3);
+  }
+
+  .explore .ch .fit {
+    width: min(100%, 360px) !important;
+  }
+
+  .explore .ch .hide-narrow {
+    display: none !important;
+  }
+
+  .explore .ch .body {
+    --fs-min: 16px;
+  }
+
+  .explore .ch .sub {
+    --fs-min: 17px;
+  }
+
+  .explore .ch .display {
+    --fs-min: 30px;
+  }
+}
