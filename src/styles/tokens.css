@@ -31,6 +31,15 @@
   font-display: swap;
 }
 
+/* Cover subtitles (Figma: Field Gothic No.51 Light Compact). */
+@font-face {
+  font-family: 'Shorewalk Sub Light';
+  src: local('Field Gothic TEST No. 51 Compact Light'), local('FieldGothicTEST-No51');
+  font-weight: 200;
+  size-adjust: 112%;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Shorewalk Body';
   src: local('Field Gothic TEST No. 52 Compact'), local('FieldGothic-No52');
@@ -51,6 +60,7 @@
   /* Type families */
   --font-display: 'Shorewalk Display', 'Geist', system-ui, sans-serif;
   --font-sub: 'Shorewalk Sub', 'Geist', system-ui, sans-serif;
+  --font-sub-light: 'Shorewalk Sub Light', 'Geist', system-ui, sans-serif;
   --font-body: 'Shorewalk Body', 'Geist', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
   /* The mobile website itself was designed in Geist; keep it there. */

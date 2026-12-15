@@ -285,7 +285,8 @@
 
 .cover-subtitle {
   color: var(--white);
-  font-weight: 300;
+  font-family: var(--font-sub-light); /* Field Gothic TEST No.51 Light where installed, else Geist 200 */
+  font-weight: 200;
   text-transform: uppercase;
 }
 

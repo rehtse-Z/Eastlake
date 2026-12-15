@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { asset } from '../components/primitives';
-import { SectionCover } from '../components/layouts';
+import { TouchpointCover } from '../components/layouts';
 import { SLIDES } from '../content/slides';
 import { useSteps } from '../app/steps';
 import { ScaledApp, INTRO_MS } from '../mobile/MobileApp';
@@ -135,7 +135,7 @@ export function preloadSequenceAssets() {
 function ChapterCover() {
   return (
     <div className="dx-cover">
-      <SectionCover kicker="EASTLAKE UNCOVERED" label={SLIDES.digital.label} title={SLIDES.digital.title} />
+      <TouchpointCover meta={SLIDES.digital.cover.meta} subtitle={SLIDES.digital.cover.subtitle} title={SLIDES.digital.cover.title} />
     </div>
   );
 }

@@ -150,7 +150,7 @@ export const SLIDES = {
   },
 
   /* ── TOUCHPOINT 02 — Cat ─────────────────────────────────────────────── */
-  tp02: { figma: '822:3096', label: 'TOUCHPOINT 02', title: 'AT WALKING SPEED' },
+  tp02: { figma: '822:3096', label: 'TOUCHPOINT 02', subtitle: 'AT THE FEET', title: 'FLOOR MURALS' },
   tp02Intro: {
     figma: '963:169',
     label: 'TOUCHPOINT 02',
@@ -196,7 +196,7 @@ export const SLIDES = {
   },
 
   /* ── TOUCHPOINT 03 — Yaya + Cat ──────────────────────────────────────── */
-  tp03: { figma: '822:6442', label: 'TOUCHPOINT 03', title: 'AT STREET LEVEL' },
+  tp03: { figma: '822:6442', label: 'TOUCHPOINT 03', subtitle: 'STREET LEVEL', title: 'SIGNAGE AT STOPS' },
   tp03Intro: {
     figma: '963:243',
     label: 'TOUCHPOINT 03',
@@ -261,6 +261,8 @@ export const SLIDES = {
     figma: ['822:7498', '822:7503', '822:7511', '822:7787'],
     label: 'TOUCHPOINT 04 / DIGITAL EXPERIENCE',
     title: ['LOOK UP,', 'NOT DOWN.'],
+    /** Cover in the new touchpoint format (Figma "Slide 28_Touchpoint 04"). */
+    cover: { meta: 'TOUCHPOINT 04', subtitle: 'UP CLOSE, ON THE GO', title: 'MOBILE SITE MAP' },
     line: 'The phone is a bridge to the neighborhood, not a replacement for it.',
     scene: 'mockups/small-signage-mockup.jpg',
   },

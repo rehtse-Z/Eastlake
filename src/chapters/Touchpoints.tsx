@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { Box, ChapterHeader, Img, T, asset } from '../components/primitives';
-import { EnvMockup, InsetMap, SectionCover, TouchpointCover } from '../components/layouts';
+import { EnvMockup, InsetMap, TouchpointCover } from '../components/layouts';
 import { SLIDES } from '../content/slides';
 
 /* TOUCHPOINTS 01–03 — Yaya + Cat. Figma ids are listed in content/slides.ts. */
 
-const cover = (s: { label: string; title: string }) => () => <SectionCover kicker="EASTLAKE UNCOVERED" label={s.label} title={s.title} />;
+/** Touchpoint covers, new Figma format: meta top left, light subtitle over the title. */
+const cover = (s: { label: string; subtitle: string; title: string }) => () => <TouchpointCover meta={s.label} subtitle={s.subtitle} title={s.title} />;
 
 type Intro = { label: string; title: string; body: string; bodyW: number; map: string };
 
@@ -32,10 +33,7 @@ const introArt = (a: { src: string; x: number; y: number; w: number; h: number; 
 );
 
 /* ── 01 At a distance ─────────────────────────────────────────────────── */
-export function Tp01Cover() {
-  const c = SLIDES.tp01;
-  return <TouchpointCover meta={c.label} subtitle={c.subtitle} title={c.title} />;
-}
+export const Tp01Cover = cover(SLIDES.tp01);
 
 export function Tp01Intro() {
   const c = SLIDES.tp01Intro;
