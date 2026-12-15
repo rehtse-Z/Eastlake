@@ -23,6 +23,7 @@ import {
   Tp03Intro,
 } from '../chapters/Touchpoints';
 import { AiUsage, Contributions, Future, Thanks } from '../chapters/Ending';
+import { Tp04Cover, WalkthroughDiscover, WalkthroughInvitation, WalkthroughOriented, WalkthroughOverview, WalkthroughReturn } from '../chapters/Walkthrough';
 import { DigitalExperienceSequence, SEQUENCE_STEPS } from '../sequence/DigitalExperience';
 import type { DemoStore } from '../mobile/store';
 
@@ -101,13 +102,19 @@ const ROWS: Row[] = [
   { section: 'TOUCHPOINT 03', owner: 'Cat', figma: ['951:2470'], title: 'Sign: P-Patch road', seconds: 6, Component: PPatchRoad, mockup: true },
   { section: 'TOUCHPOINT 03', owner: 'Cat', figma: ['822:7341'], title: 'Sign: Fairview Park lead-up', seconds: 6, Component: SignsInPlace, mockup: true },
   { section: 'TOUCHPOINT 03', owner: 'Cat', figma: ['915:484'], title: 'Sign: Public Shore', seconds: 6, Component: PublicShore, mockup: true },
-  // DIGITAL EXPERIENCE — Esther: cover → scene + NFC tap → phone upright → zoom → live demo
+  // DIGITAL EXPERIENCE — Esther: cover (Slide 28) → walkthrough (Slides 29–33) → scene + NFC tap → phone upright → zoom → live demo
+  { section: 'DIGITAL EXPERIENCE', owner: 'Esther', figma: ['822:7498'], title: 'Mobile site map', seconds: 4, Component: Tp04Cover, cover: true },
+  { section: 'DIGITAL EXPERIENCE', owner: 'Esther', figma: ['1056:755'], title: 'A map for discovery', seconds: 8, Component: WalkthroughOverview },
+  { section: 'DIGITAL EXPERIENCE', owner: 'Esther', figma: ['1056:24'], title: 'Walkthrough 01: Invitation', seconds: 8, Component: WalkthroughInvitation },
+  { section: 'DIGITAL EXPERIENCE', owner: 'Esther', figma: ['1056:72'], title: 'Walkthrough 02: Get oriented', seconds: 8, Component: WalkthroughOriented },
+  { section: 'DIGITAL EXPERIENCE', owner: 'Esther', figma: ['1056:166'], title: 'Walkthrough 03: Discover a place', seconds: 8, Component: WalkthroughDiscover },
+  { section: 'DIGITAL EXPERIENCE', owner: 'Esther', figma: ['1056:290'], title: 'Walkthrough 04: Return to the walk', seconds: 8, Component: WalkthroughReturn },
   {
     section: 'DIGITAL EXPERIENCE',
     owner: 'Esther',
-    figma: ['822:7498', '822:7503', '822:7511', '822:7787'],
-    title: 'Mobile site map',
-    seconds: 80,
+    figma: ['822:7503', '822:7511', '822:7787'],
+    title: 'NFC tap → live demo',
+    seconds: 50,
     Component: DigitalExperienceSequence,
     demo: true,
     steps: SEQUENCE_STEPS,

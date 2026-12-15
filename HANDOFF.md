@@ -3,7 +3,7 @@
 Last updated 2026-12-15. Read this first; rules are in `CLAUDE.md`, the visual system in `DESIGN.md`, usage in `README.md`.
 
 ## Status
-- **Final Presentation** (`#/present/1`): 32 live slides plus 1 draft, **6:38 planned** (limit 7:00). The two EXTRAS slides after Thank you have no speaking time. It builds and runs offline (`npm run build`).
+- **Final Presentation** (`#/present/1`): 38 live slides plus 1 draft, **6:52 planned** (limit 7:00). The two EXTRAS slides after Thank you have no speaking time. It builds and runs offline (`npm run build`).
 - **Live site:** https://eastlake-shorewalk.vercel.app (Vercel redeploys on every push to `main` of github.com/rehtse-Z/Eastlake).
 - **Explore** (`#/explore`), **mobile demo** (`#/demo`): working.
 - **Design Lab** (`#/lab/...`): Slide Canvas, Prototype, Motion, Design System. These are development-only and not linked from Presentation mode.
@@ -29,6 +29,11 @@ Last updated 2026-12-15. Read this first; rules are in `CLAUDE.md`, the visual s
 
 Timing was rebalanced to fit the new slides (covers 4 s, explainers 10 s, mockups 6–7 s).
 
+## Esther's walkthrough (Figma Slides 28–33, 2026-12-15)
+- The TP04 cover (Slide 28) is now its own chapter 29, then A map for discovery (1056:755) and Walkthrough 01–04 (1056:24, 1056:72, 1056:166, 1056:290) as chapters 30–34, 8 s each. Then comes the animation (chapter 35, 80 → 50 s).
+- Left-column text is live text, copied verbatim. The phone screens are 2× PNG exports of the Figma frames. The Slide 29 illustration is the slide's own SVG export cropped to the right side (`mobile/walkthrough/map-for-discovery.svg`).
+- The sequence now opens on the still Public Shore scene (no second cover). The COVER phase stays for the Motion Lab.
+
 ## Recent revision requests (done)
 - **Type system:** both dividers under the HEADLINE row were deleted.
 - **Signs in place:** only the left map inset is kept.
@@ -36,7 +41,7 @@ Timing was rebalanced to fit the new slides (covers 4 s, explainers 10 s, mockup
 
 ## Physical-to-digital sequence
 `src/sequence/DigitalExperience.tsx`
-- The phases are explicit: COVER → SCENE → PHONE_ENTER → NFC_TAP → LOADING_REVEAL → (presenter →) PHONE_ZOOM → FISH_ANIMATION → LIVE_DEMO.
+- The phases are explicit: (COVER, lab only) → SCENE → PHONE_ENTER → NFC_TAP → LOADING_REVEAL → (presenter →) PHONE_ZOOM → FISH_ANIMATION → LIVE_DEMO.
 - Timings are in `SEQUENCE_TIMING`. The Motion Lab tunes them per tab and prints the values to paste back into the file.
 - The lab-only props `onPhase` and `holdAt` (freeze frame) are unused by the deck.
 - `SEQUENCE_TUNING.slowMo` is always 1 in the deck.
@@ -45,7 +50,7 @@ Timing was rebalanced to fit the new slides (covers 4 s, explainers 10 s, mockup
 
 ## Open issues / needs the team
 1. **Owner conflict:** the Team contributions slide says Catherine did *big signage* and Yaya *small signage*, but the Figma rows put Large sign + Lynn under YAYA and Small signs + sign mockups under CAT. `chapters.ts` still follows the rows. Ask the team which is right.
-2. **Esther's new walkthrough slides** (1056:755, 1056:24, 1056:72, 1056:166, 1056:290) are not built yet; this sync covered Cat and Yaya only.
+2. **Slide 29 (1056:755) eyebrow** says "04 / RETURN TO THE WALK" in Figma (same as Slide 33). It is kept verbatim; check whether it should read differently.
 3. **Future improvements (822:7860)** is still a note in Figma. It stays `draft` and is skipped in the live run.
 4. **The type-system body sample** is lorem ipsum in Figma and is kept verbatim.
 5. **Digital section label:** "TOUCHPOINT 04" is used here (Cat's overview: "04_UP CLOSE, ON THE GO").
@@ -61,4 +66,4 @@ Timing was rebalanced to fit the new slides (covers 4 s, explainers 10 s, mockup
 
 ## Next suggested steps
 - Resolve the signage owner conflict (issue 1).
-- Build Esther's walkthrough slides, then run `npm run pdf` for submission.
+- Run `npm run pdf` for submission.

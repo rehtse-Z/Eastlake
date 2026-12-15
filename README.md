@@ -27,8 +27,8 @@ Routes use the hash, so no server configuration is needed.
 
 | URL | What |
 |---|---|
-| `#/present/1` … `#/present/33` | Presentation Mode (default) = the **Final Presentation** |
-| `#/present/30` | Future improvements (draft): reachable from the overview, skipped by → and ← |
+| `#/present/1` … `#/present/39` | Presentation Mode (default) = the **Final Presentation** |
+| `#/present/36` | Future improvements (draft): reachable from the overview, skipped by → and ← |
 | `#/explore` | Explore Mode, one continuous responsive page |
 | `#/demo` | Mobile website on its own. Open it on a real phone. |
 | `#/lab/canvas` · `prototype` · `motion` · `system` | Design Lab (development only, never shown while presenting) |
@@ -53,12 +53,12 @@ Routes use the hash, so no server configuration is needed.
 
 **Control bar.** The bar at the bottom fades after 2.5 s without mouse movement. It contains:
 - previous / next, the count in the live run, and the section · owner · title
-- the timer, showing elapsed time against the 6:38 plan, plus how far ahead or behind you are
+- the timer, showing elapsed time against the 6:52 plan, plus how far ahead or behind you are
 - Demo, Overview, Fullscreen and Explore buttons
 
 The timer starts on the first forward move. Click it to pause or resume, and click ↺ to reset it. It turns orange past the plan. Nothing ever auto-advances.
 
-### Running order (6:38 planned, 7:00 limit)
+### Running order (6:52 planned, 7:00 limit)
 
 | # | Section | Owner | Chapter | Figma | s |
 |---|---|---|---|---|---|
@@ -71,18 +71,18 @@ The timer starts on the first forward move. Click it to pause or resume, and cli
 | 07 |  |  | Visual elements (blue) | 965:815 | 18 |
 | 08 |  |  | Type system | 825:295 | 15 |
 | 09 |  |  | Touchpoints | 858:341 | 10 |
-| 10 | Touchpoint 01 | Yaya | At a distance (blue) | 822:1868 | 4 |
+| 10 | Touchpoint 01 | Yaya | Street banners (blue cover: FROM A DISTANCE) | 822:1868 | 4 |
 | 11 |  |  | 01_From a distance (explainer + route panel) | 963:110 | 10 |
 | 12 |  |  | Banners (two double-sided pairs) | 822:1873 | 18 |
 | 13 |  |  | Banners in place: Look Around / Follow the Fish | 822:2745 | 6 |
 | 14 |  |  | Banners in place: Shore Walk / Lake Union | 897:1032 | 6 |
-| 15 | Touchpoint 02 | Cat | At walking speed (blue) | 822:3096 | 4 |
+| 15 | Touchpoint 02 | Cat | Floor murals (blue cover: AT THE FEET) | 822:3096 | 4 |
 | 16 |  |  | 02_At the feet (explainer + route panel) | 963:169 | 10 |
 | 17 |  |  | Floor mural | 822:5910 | 18 |
 | 18 |  |  | Mural: University Bridge | 822:3101 | 7 |
 | 19 |  |  | Mural: on the street | 897:1037 | 6 |
 | 20 |  |  | Mural: Fairview Park | 822:3449 | 7 |
-| 21 | Touchpoint 03 | Yaya | At street level (blue) | 822:6442 | 4 |
+| 21 | Touchpoint 03 | Yaya | Signage at stops (blue cover: STREET LEVEL) | 822:6442 | 4 |
 | 22 |  | Yaya | 03_Street level (explainer + route panel) | 963:243 | 10 |
 | 23 |  | Yaya | Large sign | 822:6447 | 18 |
 | 24 |  | Yaya | Sign: Lynn St Mini Park | 822:6795 | 7 |
@@ -90,22 +90,28 @@ The timer starts on the first forward move. Click it to pause or resume, and cli
 | 26 |  | Cat | Sign: P-Patch road | 951:2470 | 6 |
 | 27 |  | Cat | Sign: Fairview Park lead-up | 822:7341 | 6 |
 | 28 |  | Cat | Sign: Public Shore | 915:484 | 6 |
-| 29 | Digital experience | Esther | Look up, not down (sequence + live demo) | 822:7498, 7503, 7511, 7787 | 80 |
+| 29 | Touchpoint 04 | Esther | Mobile site map (blue cover: UP CLOSE, ON THE GO) | 822:7498 | 4 |
+| 30 |  |  | A map for discovery (Slide 29) | 1056:755 | 8 |
+| 31 |  |  | Walkthrough 01 / Invitation (Slide 30) | 1056:24 | 8 |
+| 32 |  |  | Walkthrough 02 / Get oriented (Slide 31) | 1056:72 | 8 |
+| 33 |  |  | Walkthrough 03 / Discover a place (Slide 32) | 1056:166 | 8 |
+| 34 |  |  | Walkthrough 04 / Return to the walk (Slide 33) | 1056:290 | 8 |
+| 35 |  |  | NFC tap → live demo (sequence) | 822:7503, 7511, 7787 | 50 |
 | — | Ending | Esther | Future improvements (**draft, skipped**) | 822:7860 | 0 |
-| 30 |  | Esther | Thank you (blue) | 822:7795 | 8 |
-| 31 | Extras | Esther | Team contributions (team's copy) | 915:374 | 0 |
-| 32 |  | Esther | AI usage (team's copy) | 998:1035 | 0 |
+| 36 |  | Esther | Thank you (blue) | 822:7795 | 8 |
+| 37 | Extras | Esther | Team contributions (team's copy) | 915:374 | 0 |
+| 38 |  | Esther | AI usage (team's copy) | 998:1035 | 0 |
 
-The # column is the position in the live run. URLs count every chapter, drafts included, so the draft is `#/present/30`, Thank you is `#/present/31` and the extras are `#/present/32`–`33`. Extras have no speaking budget (Q&A).
+The # column is the position in the live run. URLs count every chapter, drafts included, so the draft is `#/present/36`, Thank you is `#/present/37` and the extras are `#/present/38`–`39`. The walkthrough slides (30–34) are Figma text rebuilt as live text; their phone screens are 2× Figma frame exports in `public/assets/mobile/walkthrough/`. Extras have no speaking budget (Q&A).
 
-### Chapter 29: physical-to-digital sequence
+### Chapter 35: physical-to-digital sequence
 
-One chapter with three builds (the bar shows `29 / 32 · 1/3`). The phone is **one persistent element** from the tap to the live demo; it never leaves and comes back.
+One chapter with three builds (the bar shows `35 / 38 · 1/3`). The phone is **one persistent element** from the tap to the live demo; it never leaves and comes back.
 
 | Build | You press → and… | Plays by itself |
 |---|---|---|
-| 1 | Deep-blue cover: TOUCHPOINT 04 / DIGITAL EXPERIENCE, LOOK UP, NOT DOWN., walking fish | — |
-| 2 | The Public Shore mockup fills the screen, framed as in Figma 822:7503 | 1.1 s to look, then the phone rises from the bottom (0.7 s), touches the sign's NFC mark with a cyan pulse (0.65 s), the screen lights with the loading screen while the photo turns deep blue and the phone settles large on the left, as in 822:7511 (0.65 s). Holds. |
+| 1 | The Public Shore mockup, still (the TP04 cover is now its own slide, 29, before the walkthrough) | — |
+| 2 | The same photo, framed as in Figma 822:7503 | 1.1 s to look, then the phone rises from the bottom (0.7 s), touches the sign's NFC mark with a cyan pulse (0.65 s), the screen lights with the loading screen while the photo turns deep blue and the phone settles large on the left, as in 822:7511 (0.65 s). Holds. |
 | 3 | The same phone zooms to the centre (0.95 s) while the background resolves to solid #103A93 | Then the fish walks (Figma prototype 576:241 → 243), the homepage dissolves in, and the phone is live: FRAM, Lynn, the full-screen map, 2/3-height sheets that scroll inside, tap outside to close. |
 
 Pressing → mid-animation zooms from wherever the phone is. Bottom right, discreetly: **Replay ↺** and **Skip to live demo ⇥**. ← from build 3 returns to the held loading screen; coming back from the Thank-you slide lands on the live phone as you left it. The presenter buttons beside the live phone (Reset, Replay intro, The walk, Open map, Show FRAM, Show Lynn) jump to any state, which covers the "flow" slide (822:7787). NFC is simulated; there is no hardware integration. Code: `src/sequence/DigitalExperience.tsx` and `src/styles/sequence.css`; timings are in `SEQUENCE_TIMING` (tune them live in `#/lab/motion`), framing in `PHOTO` / `NFC` / `POSES`.
@@ -116,7 +122,7 @@ Pressing → mid-animation zooms from wherever the phone is. Bottom right, discr
 |---|---|
 | Copy, labels, asset paths per slide (verbatim from Figma) | `src/content/slides.ts` |
 | Order, sections, owners, timing, **Figma node map**, draft / cover / mockup flags | `src/content/chapters.ts` |
-| Slide layouts (Figma coordinates, 1920 × 1080) | `src/chapters/Introduction.tsx`, `Identity.tsx`, `Touchpoints.tsx`, `Ending.tsx` |
+| Slide layouts (Figma coordinates, 1920 × 1080) | `src/chapters/Introduction.tsx`, `Identity.tsx`, `Touchpoints.tsx`, `Walkthrough.tsx`, `Ending.tsx` |
 | Shared layouts: blue cover, full-bleed mockup, map inset, swatch | `src/components/layouts.tsx` |
 | Primitives: positioned box, text, image, header, placeholder | `src/components/primitives.tsx` |
 | Esther's motion sequence | `src/sequence/` |

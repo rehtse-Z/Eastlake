@@ -267,6 +267,71 @@ export const SLIDES = {
     scene: 'mockups/small-signage-mockup.jpg',
   },
 
+  /** Mobile-site walkthrough, Figma Slides 29–33 (copy verbatim). Phone screens
+   *  are Figma frame exports (2×); everything else is live text. */
+  walkthrough: {
+    label: 'TOUCHPOINT 04',
+    overview: {
+      figma: '1056:755',
+      step: '04 / RETURN TO THE WALK',
+      title: ['A MAP FOR', 'DISCOVERY'],
+      body: ['Discover the places, stories, and everyday life of Eastlake.', 'Tap a wayfinding sign to open a self-guided waterfront walk.'],
+      cue: 'https://eastlake-shorewalk.vercel.app/#/demo',
+      art: 'mobile/walkthrough/map-for-discovery.svg',
+      artAlt: 'Dashed route from FRAM (local life) to Lynn Street Park (park, mosaic art), with the walking fish and a “Tap here for map” NFC sign',
+    },
+    steps: [
+      {
+        figma: '1056:24',
+        step: '01 / INVITATION',
+        title: ['A LITTLE MORE', 'OUTSIDE.'],
+        body: 'The website welcomes walkers with our playful fish and a simple invitation to explore Eastlake.',
+        cue: 'The fish leads into the homepage automatically.',
+        via: 'AUTO',
+        screens: [
+          { src: 'mobile/walkthrough/open-the-website.png', caption: 'OPEN THE WEBSITE' },
+          { src: 'mobile/walkthrough/start-your-walk.png', caption: 'START YOUR WALK' },
+        ],
+      },
+      {
+        figma: '1056:72',
+        step: '02 / GET ORIENTED',
+        title: ['WALK AT', 'YOUR OWN PACE.'],
+        body: 'Simple prompts encourage visitors to follow the signs, notice the ground and look up. They can discover places or open the route map when they need it.',
+        cue: 'Tap Discover places to preview local stories.',
+        via: 'TAP',
+        screens: [
+          { src: 'mobile/walkthrough/the-walk.png', caption: 'THE WALK' },
+          { src: 'mobile/walkthrough/discover-places.png', caption: 'DISCOVER PLACES' },
+        ],
+      },
+      {
+        figma: '1056:166',
+        step: '03 / DISCOVER A PLACE',
+        title: ['FROM A SPOT', 'TO A STORY.'],
+        body: 'A full-screen map makes the route easy to understand. Tap FRAM to reveal its story in a fixed two-thirds-height panel.',
+        cue: 'Scroll inside the panel. Tap the map to close.',
+        via: 'TAP',
+        screens: [
+          { src: 'mobile/walkthrough/view-route-map.png', caption: 'VIEW ROUTE MAP' },
+          { src: 'mobile/walkthrough/fram-local-life.png', caption: 'FRAM / LOCAL LIFE' },
+        ],
+      },
+      {
+        figma: '1056:290',
+        step: '04 / RETURN TO THE WALK',
+        title: ['LOOK UP,', 'NOT DOWN.'],
+        body: 'Back on the map, tap Lynn Street Park to learn about its mosaic art and waterfront setting. Then put the phone away and experience the place in person.',
+        cue: 'The phone supports the walk, rather than replacing it.',
+        via: 'TAP',
+        screens: [
+          { src: 'mobile/walkthrough/return-to-the-map.png', caption: 'RETURN TO THE MAP' },
+          { src: 'mobile/walkthrough/lynn-art-nature.png', caption: 'LYNN / ART & NATURE' },
+        ],
+      },
+    ],
+  },
+
   /* ── ENDING — Esther ─────────────────────────────────────────────────── */
   future: {
     figma: '822:7860',

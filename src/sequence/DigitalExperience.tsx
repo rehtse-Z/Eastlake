@@ -208,7 +208,7 @@ export function DigitalExperienceSequence({ onPhase, holdAt = null }: SequencePr
   const setStep = ctx ? ctx.setStep : setLocalStep;
   const via = ctx ? ctx.via : 'forward';
 
-  const [phase, setPhaseState] = useState<Phase>(step === 2 ? 'LIVE_DEMO' : step === 1 ? 'LOADING_REVEAL' : 'COVER');
+  const [phase, setPhaseState] = useState<Phase>(step === 2 ? 'LIVE_DEMO' : step === 1 ? 'LOADING_REVEAL' : 'SCENE');
   const [instant, setInstant] = useState(true);
   const [run, setRun] = useState(0);
   const phaseRef = useRef(phase);
@@ -246,7 +246,9 @@ export function DigitalExperienceSequence({ onPhase, holdAt = null }: SequencePr
     const prev = phaseRef.current;
 
     if (step === 0) {
-      set('COVER', prev === 'COVER');
+      // The TP04 cover is its own slide now (before the walkthrough), so the
+      // sequence opens on the still scene. COVER stays for the Motion Lab.
+      set('SCENE', true);
     } else if (step === 1) {
       store.holdIntro();
       if (via === 'back' || reduce) {

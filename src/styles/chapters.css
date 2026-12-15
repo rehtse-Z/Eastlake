@@ -351,6 +351,11 @@
     margin: 0 auto;
   }
 
+  .explore .ch .wt-screen {
+    max-width: 220px;
+    margin: 16px auto 0;
+  }
+
   .explore .ch .ve {
     position: static;
     display: flex;
@@ -411,4 +416,22 @@
 
 .tp03-panel {
   background: var(--blue);
+}
+
+/* TOUCHPOINT 04 walkthrough (Figma Slides 29–33) */
+.wt .wt-title {
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.wt .body p {
+  margin: 0;
+}
+.wt .wt-rule {
+  background: var(--blue);
+}
+.wt .wt-cue {
+  font-weight: 500;
+}
+.wt .wt-center {
+  text-align: center;
 }
