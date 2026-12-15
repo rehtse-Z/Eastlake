@@ -45,7 +45,7 @@ One implementation per thing: the lab renders the real chapter / sequence / mobi
 Explicit phases (`Phase` type), presenter-controlled steps, no auto-advance between chapters, no remounting of persistent elements (the phone is one element from tap to live demo). Hold a requested frame; don't move on by itself. Respect `prefers-reduced-motion`. Durations 200–500 ms for UI, longer only for the camera move. Stability over effects.
 
 ## Testing before you say "done"
-`npm run build` (tsc + vite). Then in the browser: navigation (→ ← Home End O F D Esc), chapter 21 sequence (cover → tap → hold → zoom → fish → live), mobile demo (map, FRAM/Lynn sheets at 2/3 height, scroll inside, tap outside closes), overview, Explore at 375 px, lab routes, console errors. Say plainly what you could not verify (real fullscreen, projector, fonts on other machines).
+`npm run build` (tsc + vite). Then in the browser: navigation (→ ← Home End O F D Esc), chapter 29 sequence (cover → tap → hold → zoom → fish → live), mobile demo (map, FRAM/Lynn sheets at 2/3 height, scroll inside, tap outside closes), overview, Explore at 375 px, lab routes, console errors. Say plainly what you could not verify (real fullscreen, projector, fonts on other machines).
 
 ## Git
 Small changes: commit to the working branch when asked. Big redesigns or alternative directions: propose briefly, then a `feature/*` branch (or a selectable variant); never merge to `main` without approval. Check `git status` before switching or merging. No force-push, no destructive commands without explicit approval. Commit / push / deploy only when the user says so.

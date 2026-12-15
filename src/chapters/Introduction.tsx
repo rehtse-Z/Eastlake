@@ -1,4 +1,4 @@
-import routeRaw from '../../public/assets/maps/route-line.svg?raw';
+import routeSvg from '../../public/assets/maps/route-v2.svg?raw';
 import { Box, ChapterHeader, Img, T, asset } from '../components/primitives';
 import { SectionCover } from '../components/layouts';
 import { SLIDES } from '../content/slides';
@@ -41,23 +41,15 @@ export function Solution() {
   );
 }
 
-/* Route: the team's map (746:1673) with the route and stops (786:118) drawn on top.
-   Figma places the route group +107.98 / −2.24 from the map; both scaled to fit. */
-const K = 962 / 1078;
-const MAP = { x: 1059 - (542 * K) / 2, y: 118 }; // Figma centres the map at x 1059
-const routeSvg = routeRaw.replace('<path id="Vector 1"', '<path id="Vector 1" pathLength="1" class="route-draw"');
-
+/* Route: the team's map (Figma 1012:767 at x 671, 578 × 1080), inlined so the
+   red route line (pathLength 1, .route-draw) draws on when the slide opens. */
 export function Route() {
   const c = SLIDES.route;
   return (
     <>
       <ChapterHeader label={c.label} />
-      <T role="display" size={80} x={100} y={168} w={600} as="h2">
-        {c.label}
-      </T>
-      <Img src={asset(c.base)} alt="The Shorewalk route through Eastlake (schematic map)" x={MAP.x} y={MAP.y} w={542 * K} h={1078 * K} fit="fill" />
-      <Box x={MAP.x + 107.98 * K} y={MAP.y - 2.24 * K} w={413 * K} h={1077 * K} className="route-layer">
-        <div aria-hidden dangerouslySetInnerHTML={{ __html: routeSvg }} />
+      <Box x={671} y={0} w={578} h={1080} className="route-layer">
+        <div role="img" aria-label="The Shorewalk route through Eastlake, from University Bridge to Grand Central Bakery, with its stops (schematic map, not to scale)" dangerouslySetInnerHTML={{ __html: routeSvg }} />
       </Box>
     </>
   );

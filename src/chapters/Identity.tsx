@@ -1,8 +1,9 @@
+import { Fragment } from 'react';
 import { ChapterHeader, Img, T, asset } from '../components/primitives';
 import { Swatch } from '../components/layouts';
 import { SLIDES } from '../content/slides';
 
-/* VISUAL IDENTITY — Cat. Figma 825:276, 825:324, 825:295, 858:341. */
+/* VISUAL IDENTITY — Cat. Figma 825:276, 825:324, 965:815, 825:295, 858:341. */
 
 export function Moodboard() {
   const c = SLIDES.moodboard;
@@ -32,6 +33,24 @@ export function Inspiration() {
       <ChapterHeader label={c.label} />
       <Img src={asset(c.photo)} alt={c.photoAlt} x={373} y={100} w={1174} h={881} />
     </>
+  );
+}
+
+/** Visual elements (965:815): Cat's illustration set on deep blue, each with its name. */
+export function VisualElements() {
+  const c = SLIDES.visualElements;
+  return (
+    <div className="ve">
+      <ChapterHeader label={c.label} light />
+      {c.items.map((it, i) => (
+        <Fragment key={it.src}>
+          <Img src={asset(it.src)} alt={it.label} x={it.x} y={it.y} w={it.w} h={it.h} fit="fill" delay={80 + i * 60} className="ve-art" />
+          <T role="mono" size={22} x={it.cx - 200} y={it.ly} w={400} delay={160 + i * 60} className="ve-label">
+            {it.label}
+          </T>
+        </Fragment>
+      ))}
+    </div>
   );
 }
 

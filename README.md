@@ -27,14 +27,14 @@ Routes use the hash, so no server configuration is needed.
 
 | URL | What |
 |---|---|
-| `#/present/1` … `#/present/25` | Presentation Mode (default) = the **Final Presentation** |
-| `#/present/24` | Future improvements (draft): reachable from the overview, skipped by → and ← |
+| `#/present/1` … `#/present/33` | Presentation Mode (default) = the **Final Presentation** |
+| `#/present/30` | Future improvements (draft): reachable from the overview, skipped by → and ← |
 | `#/explore` | Explore Mode, one continuous responsive page |
 | `#/demo` | Mobile website on its own. Open it on a real phone. |
 | `#/lab/canvas` · `prototype` · `motion` · `system` | Design Lab (development only, never shown while presenting) |
 | `#/print` · `#/print/tabloid` | Static print views: 16:9 slides, 11 × 17 in landscape |
 
-**PDF export.** With `npm run dev` (or `npm run preview`) running, `npm run pdf` writes `exports/eastlake-shorewalk-16x9.pdf` (1920 × 1080 pages) and `exports/eastlake-shorewalk-11x17.pdf` (slides centred at 16 × 9 in on 17 × 11 in, not stretched, with a caption line). It uses headless Google Chrome; pass another base URL as an argument, or set `CHROME=` to another browser binary. Every slide prints in its final state (the digital chapter on the live homepage); drafts and all controls are left out; two appendix pages follow: team contributions (from the Figma row owners) and an AI disclosure marked **DRAFT** for the team to complete.
+**PDF export.** With `npm run dev` (or `npm run preview`) running, `npm run pdf` writes `exports/eastlake-shorewalk-16x9.pdf` (1920 × 1080 pages) and `exports/eastlake-shorewalk-11x17.pdf` (slides centred at 16 × 9 in on 17 × 11 in, not stretched, with a caption line). It uses headless Google Chrome; pass another base URL as an argument, or set `CHROME=` to another browser binary. Every slide prints in its final state (the digital chapter on the live homepage); drafts and all controls are left out. The team's own EXTRAS slides (Team contributions, AI usage) print last.
 
 ## Presenting
 
@@ -58,41 +58,49 @@ Routes use the hash, so no server configuration is needed.
 
 The timer starts on the first forward move. Click it to pause or resume, and click ↺ to reset it. It turns orange past the plan. Nothing ever auto-advances.
 
-### Running order (6:40 planned, 7:00 limit)
+### Running order (6:38 planned, 7:00 limit)
 
 | # | Section | Owner | Chapter | Figma | s |
 |---|---|---|---|---|---|
 | 01 | Introduction | Yaya | Cover (blue) | 554:909 | 10 |
-| 02 | | | Problem space | 555:937 | 20 |
-| 03 | | | Solution | 786:244 | 20 |
-| 04 | | | Route (route draws on) | 555:927 | 20 |
-| 05 | Visual identity | Cat | Moodboard | 825:276 | 20 |
-| 06 | | | Visual inspiration | 825:324 | 15 |
-| 07 | | | Type system | 825:295 | 20 |
-| 08 | | | Touchpoints | 858:341 | 15 |
-| 09 | Touchpoint 01 | Yaya | At a distance (blue) | 822:1868 | 6 |
-| 10 | | | Banners (two double-sided pairs) | 822:1873 | 22 |
-| 11 | | | Banners in place: Look Around / Follow the Fish | 822:2745 | 8 |
-| 12 | | | Banners in place: Shore Walk / Lake Union | 897:1032 | 8 |
-| 13 | Touchpoint 02 | Cat | At walking speed (blue) | 822:3096 | 6 |
-| 14 | | | Floor mural | 822:5910 | 22 |
-| 15 | | | Mural: University Bridge | 822:3101 | 10 |
-| 16 | | | Mural: Fairview Park | 822:3449 | 10 |
-| 17 | | | Mural: on the street | 897:1037 | 8 |
-| 18 | Touchpoint 03 | Yaya | At street level (blue) | 822:6442 | 6 |
-| 19 | | Yaya | Large sign | 822:6447 | 20 |
-| 20 | | Yaya | Sign: Lynn St Mini Park | 822:6795 | 12 |
-| 21 | | Cat | Small signs | 822:7104 | 20 |
-| 22 | | Cat | Signs in place | 822:7341 | 12 |
-| 23 | Digital experience | Esther | Look up, not down (sequence + live demo) | 822:7498, 7503, 7511, 7787 | 80 |
+| 02 |  |  | Problem space | 555:937 | 20 |
+| 03 |  |  | Solution | 786:244 | 20 |
+| 04 |  |  | Route (the team's map; the red route draws on) | 555:927 | 20 |
+| 05 | Visual identity | Cat | Moodboard | 825:276 | 18 |
+| 06 |  |  | Visual inspiration | 825:324 | 8 |
+| 07 |  |  | Visual elements (blue) | 965:815 | 18 |
+| 08 |  |  | Type system | 825:295 | 15 |
+| 09 |  |  | Touchpoints | 858:341 | 10 |
+| 10 | Touchpoint 01 | Yaya | At a distance (blue) | 822:1868 | 4 |
+| 11 |  |  | 01_From a distance (explainer + route panel) | 963:110 | 10 |
+| 12 |  |  | Banners (two double-sided pairs) | 822:1873 | 18 |
+| 13 |  |  | Banners in place: Look Around / Follow the Fish | 822:2745 | 6 |
+| 14 |  |  | Banners in place: Shore Walk / Lake Union | 897:1032 | 6 |
+| 15 | Touchpoint 02 | Cat | At walking speed (blue) | 822:3096 | 4 |
+| 16 |  |  | 02_At the feet (explainer + route panel) | 963:169 | 10 |
+| 17 |  |  | Floor mural | 822:5910 | 18 |
+| 18 |  |  | Mural: University Bridge | 822:3101 | 7 |
+| 19 |  |  | Mural: on the street | 897:1037 | 6 |
+| 20 |  |  | Mural: Fairview Park | 822:3449 | 7 |
+| 21 | Touchpoint 03 | Yaya | At street level (blue) | 822:6442 | 4 |
+| 22 |  | Yaya | 03_Street level (explainer + route panel) | 963:243 | 10 |
+| 23 |  | Yaya | Large sign | 822:6447 | 18 |
+| 24 |  | Yaya | Sign: Lynn St Mini Park | 822:6795 | 7 |
+| 25 |  | Cat | Small signs (8) | 822:7104 | 18 |
+| 26 |  | Cat | Sign: P-Patch road | 951:2470 | 6 |
+| 27 |  | Cat | Sign: Fairview Park lead-up | 822:7341 | 6 |
+| 28 |  | Cat | Sign: Public Shore | 915:484 | 6 |
+| 29 | Digital experience | Esther | Look up, not down (sequence + live demo) | 822:7498, 7503, 7511, 7787 | 80 |
 | — | Ending | Esther | Future improvements (**draft, skipped**) | 822:7860 | 0 |
-| 24 | | Esther | Thank you (blue) | 822:7795 | 10 |
+| 30 |  | Esther | Thank you (blue) | 822:7795 | 8 |
+| 31 | Extras | Esther | Team contributions (team's copy) | 915:374 | 0 |
+| 32 |  | Esther | AI usage (team's copy) | 998:1035 | 0 |
 
-The # column is the position in the live run. URLs count every chapter, drafts included, so the draft is `#/present/24` and Thank you is `#/present/25`.
+The # column is the position in the live run. URLs count every chapter, drafts included, so the draft is `#/present/30`, Thank you is `#/present/31` and the extras are `#/present/32`–`33`. Extras have no speaking budget (Q&A).
 
-### Chapter 23: physical-to-digital sequence
+### Chapter 29: physical-to-digital sequence
 
-One chapter with three builds (the bar shows `23 / 24 · 1/3`). The phone is **one persistent element** from the tap to the live demo; it never leaves and comes back.
+One chapter with three builds (the bar shows `29 / 32 · 1/3`). The phone is **one persistent element** from the tap to the live demo; it never leaves and comes back.
 
 | Build | You press → and… | Plays by itself |
 |---|---|---|
@@ -142,7 +150,6 @@ These are clearly labelled and can't be mistaken for finished work:
 |---|---|---|
 | Future improvements | Figma 822:7860 is a note ("only if we have time") | Add the team's copy to `future` in `slides.ts`, lay it out in `Ending.tsx`, remove `draft: true` and give it seconds. Frame them as design opportunities, not an implementation plan |
 | 07 Type system | Body sample is lorem ipsum in Figma | Kept verbatim; replace in Figma and re-sync if the team wants real copy |
-| PDF appendix: AI disclosure | Needs the team's own statement | Edit `Appendix` in `src/app/Print.tsx`; it prints marked DRAFT until then |
 
 ## Fonts and licensing
 
@@ -160,16 +167,18 @@ All artwork, photography and mockups are the team's own, exported from the Figma
 - `photography/`: the Solution street photo, plus earlier waterfront photos used by the mobile site
 - `moodboard/`: the five moodboard crops (2× JPG) and the lakeside-chairs photo
 - `banners/deck-*.png`: the four banners from the deck (665 × 1400 originals)
-- `murals/floor-mural-system.svg`: the floor-mural system (vector)
-- `signage/`: the large Explore Eastlake sign, the See the Lake and Visit Fairview Park small signs, and earlier sign art
-- `mockups/`: banner pole mockups, floor-mural (bridge, Fairview, street V2), Lynn Street, Explore Eastlake and Public Shore environmental mockups
-- `maps/`: the route map and route layer (`route-base.svg`, `route-line.svg`), the five map insets (2×, 912 × 918), and the mobile map layers
+- `murals/floor-mural-slim.svg`: the floor-mural band (Figma 1088:1631, vector)
+- `signage/`: the large Explore Eastlake sign, the eight small signs (`signage/small/`, 2× PNG), and earlier sign art
+- `mockups/`: banner pole mockups, floor-mural (bridge, Fairview, street V2), Lynn Street, P-Patch road, Fairview lead-up and Public Shore environmental mockups (the lead-up slide is Figma's own photo + sign composite, exported as one JPG)
+- `maps/`: the route map (`route-v2.svg`, Figma 1012:767, inlined so the red route draws on), the three touchpoint route panels (`maps/touchpoints/`), the map insets (2×, 912 × 918), and the mobile map layers
+- `illustrations/elements/`: Cat's visual elements (965:815, vector; the power plant is cropped from the slide export because it is loose shapes in Figma)
+- `illustrations/touchpoints/`: the banner pole and wave-path drawings from the explainer slides
 - `illustrations/` and `mobile/`: the fish, mascot, water motif and icons
 
 Choices and deviations to review:
-- **Dark slides rebuilt on white.** Problem space, Touchpoints, Banners, Large sign and Small signs are dark in Figma. They use white with deep-blue type here, as the brief asks. Section covers stay deep blue.
+- **Dark slides rebuilt on white.** Problem space, Touchpoints, the three touchpoint explainers, Banners, Large sign, Small signs and the extras are dark in Figma. They use white with deep-blue type here, as the brief asks. Section covers stay deep blue.
 - **Header labels.** Figma's corner labels are inconsistent (for example "FLOOR MURAL" on the sign slides). Every chapter here gets a running header from its own section instead.
-- **Digital experience is "TOUCHPOINT 04".** Figma's cover says "TOUCHPOINT 03 / On THE GO????", but 03 is already street-level signage, and Cat's touchpoint overview lists the phone as "04_UP CLOSE". Change `digital.label` in `slides.ts` if the team decides otherwise.
+- **Digital experience is "TOUCHPOINT 04".** Figma's cover says "TOUCHPOINT 03 / On THE GO????", but 03 is already street-level signage, and Cat's touchpoint overview lists the phone as "04_UP CLOSE, ON THE GO". Change `digital.label` in `slides.ts` if the team decides otherwise.
 - **"LOOK UP, NOT DOWN."** stays as the sequence's headline, because Figma's cover title is still a draft.
 - **Signs in place (822:7341)** keeps only the left map inset, over the Public Shore photo; Figma has a second one on the Explore Eastlake photo. Its label reads "FAIRVIEW PARK", as set in Figma.
 - **The Type system body is lorem ipsum** in Figma and is kept verbatim. It's a type specimen, but the team may want real copy.

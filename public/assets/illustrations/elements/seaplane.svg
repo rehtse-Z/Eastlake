@@ -1,0 +1,23 @@
+<svg width="217" height="217" viewBox="0 0 217 217" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Slide 6">
+<g id="Plane">
+<mask id="mask0_524_3" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="217" height="217">
+<rect id="Rectangle 730" width="217" height="217" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_524_3)">
+<g id="Group 34">
+<path id="Rectangle 729" d="M-24.377 233.862C-24.377 183.369 16.556 142.436 67.0493 142.436H229.419V233.862H-24.377V233.862Z" fill="#FFFAED"/>
+<path id="Rectangle 728" d="M38.5713 15.2952H95.6166L229.417 206.641H77.262L38.5713 15.2952Z" fill="#FFFAED"/>
+<g id="Mask group">
+<mask id="mask1_524_3" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="38" y="15" width="192" height="192">
+<path id="Rectangle 726" d="M38.3379 15.4361H95.5121L229.615 206.714H77.116L38.3379 15.4361Z" fill="#FFFAED"/>
+</mask>
+<g mask="url(#mask1_524_3)">
+<path id="Rectangle 725" d="M38.3379 12.3004H153.104V91.9471H117.985C73.9969 91.9471 38.3379 56.288 38.3379 12.3004V12.3004Z" fill="#4BD3E6"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

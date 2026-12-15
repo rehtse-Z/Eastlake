@@ -1,28 +1,33 @@
 # HANDOFF — Eastlake Shorewalk
 
-Last updated 2026-12-14. Read this first; rules are in `CLAUDE.md`, the visual system in `DESIGN.md`, usage in `README.md`.
+Last updated 2026-12-15. Read this first; rules are in `CLAUDE.md`, the visual system in `DESIGN.md`, usage in `README.md`.
 
 ## Status
-- **Final Presentation** (`#/present/1`): 24 live slides plus 1 draft, **6:40 planned** (limit 7:00). It builds and runs offline (`npm run build`).
+- **Final Presentation** (`#/present/1`): 32 live slides plus 1 draft, **6:38 planned** (limit 7:00). The two EXTRAS slides after Thank you have no speaking time. It builds and runs offline (`npm run build`).
+- **Live site:** https://eastlake-shorewalk.vercel.app (Vercel redeploys on every push to `main` of github.com/rehtse-Z/Eastlake).
 - **Explore** (`#/explore`), **mobile demo** (`#/demo`): working.
 - **Design Lab** (`#/lab/...`): Slide Canvas, Prototype, Motion, Design System. These are development-only and not linked from Presentation mode.
-- **PDF** (`npm run pdf`): 16:9 and 11 × 17, 26 pages each (24 slides plus 2 appendix pages). Both were generated and spot-checked on 2026-12-14. The output goes to `exports/`, which is git-ignored.
-- **Not a git repository yet.** No commits have been made. Ask before `git init` and the first commit.
+- **PDF** (`npm run pdf`): 16:9 and 11 × 17. The generated appendix is gone; the team's own Team contributions and AI usage slides print last. Not re-generated since this sync.
 
-## Latest Figma sync (page 524:3, 2026-12-14)
-I re-exported frames and compared them by md5 against the previous sync.
+## Latest Figma sync (page 524:3, 2026-12-15): Cat + Yaya
 
 | Change in Figma | Done here |
 |---|---|
-| New frame 897:1032, banners in place (Shore Walk / Lake Union) | New chapter 12 with the original photo (resized from 4096 px to 2400 px) |
-| 822:2745 now holds the photo "Banner_Mockup 1" | Chapter 11 shows it; the old placeholder is gone |
-| New frame 897:1037, floor mural V2 on the street with its own inset (the fish is inside the map art) | New chapter 17, with the inset at 2× |
-| 822:1873 Banners: now 4 banners in two pairs (280 × 589 at x 217/514/1028/1325, y 245) | Replaced the 5 old banners with the 4 originals (665 × 1400) |
-| 825:324 Inspiration: swatches removed, photo at y 100 | Swatches removed, photo moved |
-| 822:3101 / 822:3449: photo crops anchored bottom-right | Set the object-position for both to `100% 100%` |
-| Map insets, large sign, moodboard | Re-exported at 2× (insets 912 × 918, moodboard JPG) and 3× (large sign 3237 × 1737) |
+| Cover 554:909: team line "Catherine, YAYA, ESTHER" | `CATHERINE, YAYA, ESTHER` |
+| Problem 555:937: new question | Copy replaced verbatim |
+| Route 555:927: new map 1012:767 (stops, stars, red route) at x 671, no display title | `maps/route-v2.svg`, red line draws on; old base/line layers removed |
+| New 965:815 VISUAL ELEMENTS (blue), between Inspiration and Type | New chapter 7: 9 elements as SVG, names as real text |
+| Touchpoints 858:341: item 04 now "04_UP CLOSE, ON THE GO" | Updated |
+| New explainers 963:110 / 963:169 / 963:243 (dark) with route-map panels | New chapters 11, 16, 22 on white; panels and drawings exported as SVG, TP03 sign shapes rebuilt from Figma's rects |
+| TP02 order: "on the street" (897:1037) now before Fairview (822:3449) | Reordered |
+| Floor mural 822:5910: new art "Floor Mural Slim" 1088:1631 | `murals/floor-mural-slim.svg` |
+| Small signs 822:7104: now 8 signs | All 8 at 2× (`signage/small/`) |
+| New 951:2470 P-Patch road photo | New chapter 26 (photo resized to 2400 px) |
+| 822:7341 now the Fairview lead-up photo with a sign mockup on it | Chapter 27 uses Figma's composite as one JPG (1.25×, 2400 px) |
+| New 915:484 Public Shore sign photo with label + fish, no map | Chapter 28 |
+| New EXTRAS 915:374 Team contributions, 998:1035 AI usage | Chapters 32–33, verbatim; replace the generated PDF appendix |
 
-Unchanged: the cover, Solution, Route, Moodboard layout, Type, Touchpoints, the section covers, Floor mural, Large/Small signs, Lynn, Signs in place and Thank you.
+Timing was rebalanced to fit the new slides (covers 4 s, explainers 10 s, mockups 6–7 s).
 
 ## Recent revision requests (done)
 - **Type system:** both dividers under the HEADLINE row were deleted.
@@ -39,12 +44,14 @@ Unchanged: the cover, Solution, Route, Moodboard layout, Type, Touchpoints, the 
 - Verified in the lab: freeze at PHONE_ZOOM holds.
 
 ## Open issues / needs the team
-1. **Future improvements (822:7860)** is still a note in Figma. It stays `draft` and is skipped in the live run.
-2. **The AI disclosure** in the PDF appendix is marked DRAFT. The team must write its own statement (`src/app/Print.tsx`).
-3. **The type-system body sample** is lorem ipsum in Figma and is kept verbatim.
-4. **Digital section label:** "TOUCHPOINT 04" is used here, but Figma's draft cover says "TOUCHPOINT 03 / On THE GO????" (see README → deviations).
-5. **Brand fonts** load only where they are installed (`local()`); everywhere else, including the headless PDF on this machine if they are missing, falls back to Geist. Check the PDF on the machine that has the fonts.
-6. **Not verified:** real fullscreen on the projector, a clicker, or a physical phone.
+1. **Owner conflict:** the Team contributions slide says Catherine did *big signage* and Yaya *small signage*, but the Figma rows put Large sign + Lynn under YAYA and Small signs + sign mockups under CAT. `chapters.ts` still follows the rows. Ask the team which is right.
+2. **Esther's new walkthrough slides** (1056:755, 1056:24, 1056:72, 1056:166, 1056:290) are not built yet; this sync covered Cat and Yaya only.
+3. **Future improvements (822:7860)** is still a note in Figma. It stays `draft` and is skipped in the live run.
+4. **The type-system body sample** is lorem ipsum in Figma and is kept verbatim.
+5. **Digital section label:** "TOUCHPOINT 04" is used here (Cat's overview: "04_UP CLOSE, ON THE GO").
+6. **Brand fonts** load only where they are installed (`local()`); elsewhere Geist is the fallback, so explainer text wraps slightly differently from Figma (box widths were matched by eye).
+7. **Floor mural on white:** cream tiles in the mural nearly vanish on the white slide (they read on Figma's dark background).
+8. **Not verified:** real fullscreen on the projector, a clicker, a physical phone, and a fresh PDF run.
 
 ## Lab notes
 - The Canvas flags drafts, `.placeholder` elements and images that fail to load. Today the only flag is Future improvements (draft).
@@ -53,6 +60,5 @@ Unchanged: the cover, Solution, Route, Moodboard layout, Type, Touchpoints, the 
 - `src/content/mockups.ts` (the missing-mockup registry) currently has nothing missing; the `banner` entry is unused.
 
 ## Next suggested steps
-- Get the team's sign-off on the new banner and mural V2 slides and on the timing (banners 22 s, the two mockups 8 s each).
-- Fill in the AI disclosure, then run `npm run pdf` for submission.
-- Run `git init` and make a baseline commit once the team approves.
+- Resolve the signage owner conflict (issue 1).
+- Build Esther's walkthrough slides, then run `npm run pdf` for submission.

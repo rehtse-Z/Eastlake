@@ -340,7 +340,33 @@
   }
 
   .explore .ch .route-layer {
-    display: none;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .explore .ch .ve {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .explore .ch .ve .ve-art {
+    margin-top: 18px;
+  }
+
+  .explore .ch .ve .ve-art img {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 110px;
+  }
+
+  .explore .ch .ve .on-image,
+  .explore .ch .ve-label {
+    color: var(--white);
   }
 }
 
@@ -348,4 +374,38 @@
   .explore .ch .cover .fish-walk-in {
     width: 120px !important;
   }
+}
+
+/* Visual elements (965:815): Cat's illustrations on deep blue, white names */
+.ve {
+  position: absolute;
+  inset: 0;
+}
+
+.ve .rule {
+  background: var(--cream);
+}
+
+.ve-label {
+  color: var(--white);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Touchpoint explainers (963:110 / 963:169 / 963:243) */
+.tp-intro-body {
+  color: var(--blue);
+}
+
+.tp-intro-map {
+  z-index: 1;
+}
+
+.tp03-post {
+  background: #838383;
+}
+
+.tp03-panel {
+  background: var(--blue);
 }
