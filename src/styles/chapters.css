@@ -382,10 +382,6 @@
   inset: 0;
 }
 
-.ve .rule {
-  background: var(--cream);
-}
-
 .ve-label {
   color: var(--white);
   text-align: center;

@@ -26,7 +26,7 @@ Typical sizes (Figma px on 1920): display 80–124, sub 36–60, body 40, labels
 
 ## Grid and spacing
 - Frame 1920 × 1080; everything is positioned in Figma px through `--u = 100cqw / 1920` (`.abs` + `--x --y --w --h`).
-- Margins: 100 left/right (content 100 → 1820). Running header: label at y 54, **hairline rule (1 px) at y 98**.
+- Margins: 100 left/right (content 100 → 1820). Running header: label at y 54, **no divider line** (team decision, 2026-12-15).
 - Titles at y 168; body starts at y ~318.
 - 12-column overlay in the lab: 100 margins, 24 gutters, column ≈ 121.3.
 - Spacing steps (px on 1920): 8 · 16 · 24 · 40 · 64 · 100 · 160.
@@ -34,7 +34,7 @@ Typical sizes (Figma px on 1920): display 80–124, sub 36–60, body 40, labels
 
 ## Components (`src/components/`)
 - `Box / T / Img / Rule` (primitives): positioned elements in Figma px. `T role` = display | sub | body | mono.
-- `ChapterHeader`: "EASTLAKE SHOREWALK / LABEL" + live count + hairline.
+- `ChapterHeader`: "EASTLAKE SHOREWALK / LABEL" + live count (no divider line).
 - `SectionCover`: deep-blue cover, cyan label, white display title, walking fish bottom right.
 - `EnvMockup` + `InsetMap`: full-bleed photo with the route-map inset (456 × 459 at 26, 35), stop label, small fish.
 - `Placeholder`: dashed, labelled, never mistaken for final work.

@@ -88,7 +88,7 @@ export function Img({ src, alt, className = '', fit = 'cover', position, delay, 
   );
 }
 
-/** Running header shared by every chapter: label, page number, thin blue rule. */
+/** Running header shared by every chapter: label and page number (no divider line — team decision). */
 export function ChapterHeader({ label, light }: { label: string; light?: boolean }) {
   const count = useChapterCount();
   return (
@@ -99,7 +99,6 @@ export function ChapterHeader({ label, light }: { label: string; light?: boolean
       <T role="mono" size={20} x={1820} y={54} w={220} right reveal={false} className={`hide-narrow ${light ? 'on-image' : ''}`} as="p">
         {count}
       </T>
-      <div className="rule" style={geo({ x: 100, y: 98, w: 1720 })} />
     </>
   );
 }

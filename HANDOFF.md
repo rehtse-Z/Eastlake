@@ -32,7 +32,7 @@ Timing was rebalanced to fit the new slides (covers 4 s, explainers 10 s, mockup
 ## Recent revision requests (done)
 - **Type system:** both dividers under the HEADLINE row were deleted.
 - **Signs in place:** only the left map inset is kept.
-- **Every header divider is a 1 px hairline** (`--rule: 1px`).
+- **No header divider line on any slide** (removed 2026-12-15).
 
 ## Physical-to-digital sequence
 `src/sequence/DigitalExperience.tsx`

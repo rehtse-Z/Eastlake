@@ -138,7 +138,7 @@ export function SystemLab() {
               </div>
             )}
           </div>
-          <p className="lab-note">Margins 100 · gutters 24 · header rule at y 98 · titles at y 168 (Figma px on 1920).</p>
+          <p className="lab-note">Margins 100 · gutters 24 · titles at y 168 (Figma px on 1920).</p>
         </section>
 
         <section>
