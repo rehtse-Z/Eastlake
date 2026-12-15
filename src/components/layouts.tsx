@@ -45,6 +45,29 @@ export function SectionCover({
   );
 }
 
+/**
+ * Touchpoint cover, new Figma format (822:1868): section label top left,
+ * "EASTLAKE UNCOVERED" top right, a light subtitle over one big title. No fish.
+ */
+export function TouchpointCover({ meta, subtitle, title }: { meta: string; subtitle: string; title: string }) {
+  return (
+    <div className="cover">
+      <T role="mono" size={18} x={56} y={49} w={600} reveal={false} className="cover-meta">
+        {meta}
+      </T>
+      <T role="mono" size={18} x={1866} y={49} w={400} right reveal={false} className="cover-meta hide-narrow">
+        EASTLAKE UNCOVERED
+      </T>
+      <T role="sub" size={48} x={100} y={790} w={1500} className="cover-subtitle">
+        {subtitle}
+      </T>
+      <T role="display" size={128} x={100} y={870} w={1700} delay={80} className="cover-title" as="h1">
+        {title}
+      </T>
+    </div>
+  );
+}
+
 /** One map inset from the team's route map, with its stop name and the small fish. */
 export function InsetMap({ inset, delay = 300 }: { inset: Inset; delay?: number }) {
   return (

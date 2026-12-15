@@ -113,7 +113,8 @@ export const SLIDES = {
   },
 
   /* ── TOUCHPOINT 01 — Yaya ─────────────────────────────────────────────── */
-  tp01: { figma: '822:1868', label: 'TOUCHPOINT 01', title: 'AT A DISTANCE' },
+  /** New cover format (Figma 822:1868): meta top left, subtitle over the title. */
+  tp01: { figma: '822:1868', label: 'TOUCHPOINT 01', subtitle: 'FROM A DISTANCE', title: 'STREET BANNERS' },
   tp01Intro: {
     figma: '963:110',
     label: 'TOUCHPOINT 01',

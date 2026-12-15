@@ -283,6 +283,12 @@
   text-transform: uppercase;
 }
 
+.cover-subtitle {
+  color: var(--white);
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
 .cover-title {
   color: var(--white);
 }

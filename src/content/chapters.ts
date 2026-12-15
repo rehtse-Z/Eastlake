@@ -80,7 +80,7 @@ const ROWS: Row[] = [
   { section: 'VISUAL IDENTITY', owner: 'Cat', figma: ['825:295'], title: 'Type system', seconds: 15, Component: TypeSystem },
   { section: 'VISUAL IDENTITY', owner: 'Cat', figma: ['858:341'], title: 'Touchpoints', seconds: 10, Component: Touchpoints },
   // TOUCHPOINT 01 — Yaya
-  { section: 'TOUCHPOINT 01', owner: 'Yaya', figma: ['822:1868'], title: 'At a distance', seconds: 4, Component: Tp01Cover, cover: true },
+  { section: 'TOUCHPOINT 01', owner: 'Yaya', figma: ['822:1868'], title: 'Street banners', seconds: 4, Component: Tp01Cover, cover: true },
   { section: 'TOUCHPOINT 01', owner: 'Yaya', figma: ['963:110'], title: 'From a distance', seconds: 10, Component: Tp01Intro },
   { section: 'TOUCHPOINT 01', owner: 'Yaya', figma: ['822:1873'], title: 'Banners', seconds: 18, Component: Banners },
   { section: 'TOUCHPOINT 01', owner: 'Yaya', figma: ['822:2745'], title: 'Banners in place: Look Around', seconds: 6, Component: BannerMockup, mockup: true },
